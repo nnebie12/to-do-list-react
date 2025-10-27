@@ -1,0 +1,215 @@
+/* 🌍 Styles généraux pour occuper toute la page */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* 🌤️ Mode clair (par défaut) */
+body {
+  background-color: #f3f4f6;
+  color: #111827;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🌙 Mode sombre automatique */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+
+  .todo-container {
+    background: #1e293b;
+    color: #f8fafc;
+  }
+
+  .task-list {
+    background: #334155;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  }
+
+  .task-item:hover {
+    background: #475569;
+  }
+
+  .filter-bar {
+    background: #1e293b;
+  }
+
+  .task-input {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+  }
+
+  .add-btn {
+    background: #2563eb;
+  }
+
+  .filter-btn {
+    background: #334155;
+    color: #f1f5f9;
+  }
+
+  .theme-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+
+  .delete-btn {
+    color: #f87171;
+  }
+}
+
+/* 🌈 Conteneur principal */
+.todo-container {
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  padding: 2rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: all 0.3s ease-in-out;
+}
+
+/* 🔠 Titre */
+.todo-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+/* 🎨 Sélecteur de thème */
+.theme-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.theme-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+/* ➕ Ajout de tâche */
+.add-task {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.task-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: white;
+  border: 1px solid #d1d5db;
+}
+
+.task-input:focus {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: white;
+  background: #2563eb;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0.6rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.add-btn:hover {
+  background: #1d4ed8;
+}
+
+/* 🧭 Barre de filtres */
+.filter-bar {
+  background: white;
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* 📋 Liste des tâches */
+.task-list {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  transition: background 0.2s;
+}
+
+.task-item:hover {
+  background: #f9fafb;
+}
+
+.toggle-btn {
+  transition: transform 0.2s;
+}
+
+.toggle-btn:hover {
+  transform: scale(1.1);
+}
+
+.delete-btn {
+  color: #f87171;
+  opacity: 0;
+  transition: all 0.2s;
+}
+
+.group:hover .delete-btn {
+  opacity: 1;
+  color: #dc2626;
+}
+
+/* ✨ Animation */
+.fade-in {
+  animation: fade 0.5s ease-in-out;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
